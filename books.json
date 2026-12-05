@@ -43,11 +43,11 @@
    "asin": "B0HN4C2HL2",
    "cover": "kokoro.jpg",
    "stores": {
-    "us": "unchecked",
-    "uk": "unchecked",
-    "de": "unchecked",
-    "au": "unchecked",
-    "pl": "unchecked"
+    "us": "ok",
+    "uk": "ok",
+    "de": "ok",
+    "au": "ok",
+    "pl": "ok"
    }
   },
   {
@@ -60,11 +60,11 @@
    "asin": "B0HNP6CQLC",
    "cover": "ningen.jpg",
    "stores": {
-    "us": "unchecked",
-    "uk": "unchecked",
-    "de": "unchecked",
-    "au": "unchecked",
-    "pl": "unchecked"
+    "us": "ok",
+    "uk": "ok",
+    "de": "ok",
+    "au": "ok",
+    "pl": "ok"
    }
   },
   {
@@ -77,11 +77,11 @@
    "asin": "B0HP552FYP",
    "cover": "lemon.jpg",
    "stores": {
-    "us": "unchecked",
-    "uk": "unchecked",
-    "de": "unchecked",
-    "au": "unchecked",
-    "pl": "unchecked"
+    "us": "ok",
+    "uk": "ok",
+    "de": "ok",
+    "au": "ok",
+    "pl": "ok"
    }
   },
   {
@@ -94,11 +94,11 @@
    "asin": "B0HSJHNPKZ",
    "cover": "sangetsuki.jpg",
    "stores": {
-    "us": "unchecked",
-    "uk": "unchecked",
-    "de": "unchecked",
-    "au": "unchecked",
-    "pl": "unchecked"
+    "us": "ok",
+    "uk": "ok",
+    "de": "ok",
+    "au": "ok",
+    "pl": "ok"
    }
   },
   {
@@ -111,11 +111,11 @@
    "asin": "B0HTBS2VXS",
    "cover": "rashomon.jpg",
    "stores": {
-    "us": "unchecked",
-    "uk": "unchecked",
-    "de": "unchecked",
-    "au": "unchecked",
-    "pl": "unchecked"
+    "us": "ok",
+    "uk": "ok",
+    "de": "ok",
+    "au": "ok",
+    "pl": "ok"
    }
   }
  ]
