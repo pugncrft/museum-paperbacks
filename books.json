@@ -1,0 +1,122 @@
+{
+ "stores": [
+  {
+   "id": "us",
+   "host": "amazon.com",
+   "en": "Amazon.com (United States)",
+   "ja": "Amazon.com（アメリカ）"
+  },
+  {
+   "id": "uk",
+   "host": "amazon.co.uk",
+   "en": "Amazon.co.uk (United Kingdom)",
+   "ja": "Amazon.co.uk（イギリス）"
+  },
+  {
+   "id": "de",
+   "host": "amazon.de",
+   "en": "Amazon.de (Germany)",
+   "ja": "Amazon.de（ドイツ）"
+  },
+  {
+   "id": "au",
+   "host": "amazon.com.au",
+   "en": "Amazon.com.au (Australia)",
+   "ja": "Amazon.com.au（オーストラリア）"
+  },
+  {
+   "id": "pl",
+   "host": "amazon.pl",
+   "en": "Amazon.pl (Poland)",
+   "ja": "Amazon.pl（ポーランド）"
+  }
+ ],
+ "_note": "stores内の 'ok' のものだけ表示。未確認は 'unchecked'、未販売は書かない/'none'。URLが国ごとに違う場合は 'url' で上書き。",
+ "books": [
+  {
+   "slug": "kokoro",
+   "ro": "KOKORO",
+   "ja": "こころ",
+   "au_ja": "夏目漱石",
+   "au_en": "Natsume Soseki",
+   "title_en": "Kokoro",
+   "asin": "B0HN4C2HL2",
+   "cover": "kokoro.jpg",
+   "stores": {
+    "us": "unchecked",
+    "uk": "unchecked",
+    "de": "unchecked",
+    "au": "unchecked",
+    "pl": "unchecked"
+   }
+  },
+  {
+   "slug": "ningen",
+   "ro": "NINGEN SHIKKAKU",
+   "ja": "人間失格",
+   "au_ja": "太宰治",
+   "au_en": "Dazai Osamu",
+   "title_en": "No Longer Human",
+   "asin": "B0HNP6CQLC",
+   "cover": "ningen.jpg",
+   "stores": {
+    "us": "unchecked",
+    "uk": "unchecked",
+    "de": "unchecked",
+    "au": "unchecked",
+    "pl": "unchecked"
+   }
+  },
+  {
+   "slug": "lemon",
+   "ro": "LEMON",
+   "ja": "檸檬",
+   "au_ja": "梶井基次郎",
+   "au_en": "Kajii Motojiro",
+   "title_en": "Lemon",
+   "asin": "B0HP552FYP",
+   "cover": "lemon.jpg",
+   "stores": {
+    "us": "unchecked",
+    "uk": "unchecked",
+    "de": "unchecked",
+    "au": "unchecked",
+    "pl": "unchecked"
+   }
+  },
+  {
+   "slug": "sangetsuki",
+   "ro": "SANGETSUKI",
+   "ja": "山月記",
+   "au_ja": "中島敦",
+   "au_en": "Nakajima Atsushi",
+   "title_en": "The Moon over the Mountain",
+   "asin": "B0HSJHNPKZ",
+   "cover": "sangetsuki.jpg",
+   "stores": {
+    "us": "unchecked",
+    "uk": "unchecked",
+    "de": "unchecked",
+    "au": "unchecked",
+    "pl": "unchecked"
+   }
+  },
+  {
+   "slug": "rashomon",
+   "ro": "RASHOMON",
+   "ja": "羅生門",
+   "au_ja": "芥川龍之介",
+   "au_en": "Akutagawa Ryunosuke",
+   "title_en": "Rashomon",
+   "asin": "B0HTBS2VXS",
+   "cover": "rashomon.jpg",
+   "stores": {
+    "us": "unchecked",
+    "uk": "unchecked",
+    "de": "unchecked",
+    "au": "unchecked",
+    "pl": "unchecked"
+   }
+  }
+ ]
+}
