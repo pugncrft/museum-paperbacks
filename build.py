@@ -3,6 +3,7 @@
 使い方: python3 build.py            (status が 'ok' の国だけ表示)
         python3 build.py --preview  (全国を表示。確認用。公開しない)"""
 import json,sys,html
+import survey
 PREVIEW='--preview' in sys.argv
 D=json.load(open('books.json',encoding='utf-8'))
 ST={s['id']:s for s in D['stores']}
@@ -48,7 +49,7 @@ def fix_alt(t,canon):
     import re
     t=re.sub(r'<link rel="canonical"[^>]*>(<link rel="alternate"[^>]*>)*','',t)
     return t
-BOOKCSS='''.bk .thanks{font-size:15px;letter-spacing:.14em;line-height:2;margin-top:40px}
+BOOKCSS=survey.CSS+'''.bk .thanks{font-size:15px;letter-spacing:.14em;line-height:2;margin-top:40px}
 .bk .sub2{font-size:12px;line-height:1.9;letter-spacing:.06em;color:var(--mute);margin-top:14px}
 .qs{list-style:decimal;padding:0 0 0 1.6em;margin:18px auto 0;max-width:22em;text-align:left;font-size:13px;line-height:2.1;letter-spacing:.06em;display:block}
 .btn{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 4px 4px;font:500 11px/1 Montserrat,"Noto Serif JP",sans-serif;letter-spacing:.24em;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--fg)}
@@ -103,15 +104,20 @@ def book_page(b):
     oth=''.join(f'<li><a href="../{o["slug"]}/"><img src="../{o["cover"]}" alt="{e(o["ja"])} 表紙" width="720" height="1024" loading="lazy"><span class="jp">{e(o["ja"])}</span><span class="au">{e(o["au_ja"])}</span></a></li>' for o in D['books'] if o['slug']!=b['slug'])
     btn=(f'<a class="btn" href="{e(S["survey_url"])}" target="_blank" rel="noopener" data-act="survey" data-book="{b["slug"]}">回答する<i aria-hidden="true">→</i></a>') if S.get('survey_url') else ''
     ig=(f'<a class="btn" href="{e(S["instagram_url"])}" target="_blank" rel="noopener" data-act="instagram" data-book="{b["slug"]}">Instagramを見る<i aria-hidden="true">→</i></a>') if S.get('instagram_url') else ''
+    ep=S.get('form_endpoint','')
+    if ep:
+        ct=(f'回答の削除をご希望の場合は、<a href="{e(S["instagram_url"])}" target="_blank" rel="noopener">Instagram</a>のメッセージで、回答の内容をお知らせください。') if S.get('instagram_url') else '回答の削除をご希望の場合は、運営者へ、回答の内容をお知らせください。'
+        survey_block=survey.survey_html(b['ja'],ep,ct)
+    else:
+        survey_block='<ol class="qs"><li>この本を、どこで知りましたか。</li><li>この版を、選んだ理由は。</li><li>お住まいの国・地域は。</li><li>次に読んでみたい作品は。</li><li>ひとことあれば。</li></ol>'
     body=f'''<div class="wrap"><main class="bk">
 <a class="home" href="{S.get('home','https://museumpaperbacks.com/')}">MUSEUM PAPERBACKS</a>
 <img class="cover" src="../{b['cover']}" alt="{e(b['ja'])} 表紙" width="720" height="1024">
 <h1>{e(b['ja'])}</h1><p class="ro">{e(b['ro'])}</p><p class="auth">{e(b['au_ja'])}</p>
 <p class="thanks">お買い上げ、ありがとうございます。</p>
 <h2>ひとこと、うかがえますか</h2>
-<p class="sub2">すべて任意です。お名前やメールアドレスは、うかがいません。</p>
-<ol class="qs"><li>この本を、どこで知りましたか。</li><li>この版を、選んだ理由は。</li><li>ひとことあれば。</li></ol>
-{btn}
+<p class="sub2">お名前、メールアドレスなどの個人情報は、書かないでください（約1分、すべて任意です）。</p>
+{survey_block}
 <h2>次の作品</h2>
 <p class="sub2">次の作品が出たら、お知らせします。</p>
 {ig}
@@ -121,7 +127,7 @@ def book_page(b):
 <ul class="buy">{buy}</ul>
 <p class="note">どの国でも、同じ日本語版（縦書き・B6変形）です。送料や到着日数は、国や注文によって異なります。</p></details>
 </main>
-<footer><p>MUSEUM PAPERBACKS<br>© BASICO</p><p>本文は青空文庫の作品を底本としています。</p></footer></div></body></html>'''
+<footer><p>MUSEUM PAPERBACKS<br>© BASICO</p><p>本文は青空文庫の作品を底本としています。</p></footer></div>{'<script defer src="../form.js"></script>' if ep else ''}</body></html>'''
     return inject(head+'</head>'+body if '</head>' not in head else head+body)
 import os
 for b in D['books']:

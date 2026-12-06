@@ -42,6 +42,27 @@ details.stores ul li a{display:block;padding:11px 0;color:var(--fg);letter-spaci
 details.stores ul li:last-child a{border-bottom:0}
 details.stores ul li a:hover,details.stores ul li a:focus-visible{text-decoration:underline}
 .mini{font:400 11px/1.8 "Noto Serif JP",serif;letter-spacing:.06em;color:var(--mute);margin:14px auto 0}
+.sv{text-align:left;margin-top:26px}
+.sv fieldset{border:0;padding:0;margin:0 0 30px;min-width:0}
+.sv legend{padding:0;font-size:13px;line-height:1.9;letter-spacing:.06em;margin-bottom:8px}
+.sv legend label{display:inline}
+.sv .hint{font-size:11px;color:var(--mute);margin-left:.5em}
+.sv .hint2{font-size:11px;color:var(--mute);margin-top:6px;letter-spacing:.04em}
+.sv .opts{display:flex;flex-wrap:wrap;gap:0 18px}
+.sv .opts label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:13px;letter-spacing:.05em;cursor:pointer}
+.sv input[type=radio],.sv input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--fg);flex:none}
+.sv .txt,.sv .oth{width:100%;font:400 14px/1.7 "Noto Serif JP",serif;letter-spacing:.04em;color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--mute);border-radius:0;padding:10px 2px;min-height:44px}
+.sv textarea.txt{border:1px solid var(--mute);padding:10px;resize:vertical}
+.sv .oth{margin-top:4px}
+.sv .txt:focus-visible,.sv .oth:focus-visible,.sv input:focus-visible,.sv .send:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.sv .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sv .msg{font-size:12px;line-height:1.9;letter-spacing:.05em;margin:0 0 12px;padding:10px 0;border-top:1px solid var(--fg);border-bottom:1px solid var(--fg)}
+.sv .send{background:none;cursor:pointer;margin-top:4px;border-top:0;border-left:0;border-right:0}
+.sv .send[disabled]{opacity:.45;cursor:default}
+.sv .priv{font-size:11px;line-height:1.95;letter-spacing:.04em;color:var(--mute);margin-top:22px}
+.sv .priv a{color:var(--fg)}
+.done{margin-top:30px;font-size:14px;line-height:2.1;letter-spacing:.1em;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.done:focus{outline:none}
 .bk .thanks{font-size:15px;letter-spacing:.14em;line-height:2;margin-top:40px}
 .bk .sub2{font-size:12px;line-height:1.9;letter-spacing:.06em;color:var(--mute);margin-top:14px}
 .qs{list-style:decimal;padding:0 0 0 1.6em;margin:18px auto 0;max-width:22em;text-align:left;font-size:13px;line-height:2.1;letter-spacing:.06em;display:block}
@@ -84,9 +105,8 @@ details.stores ul li a:hover,details.stores ul li a:focus-visible{text-decoratio
 <h1>檸檬</h1><p class="ro">LEMON</p><p class="auth">梶井基次郎</p>
 <p class="thanks">お買い上げ、ありがとうございます。</p>
 <h2>ひとこと、うかがえますか</h2>
-<p class="sub2">すべて任意です。お名前やメールアドレスは、うかがいません。</p>
-<ol class="qs"><li>この本を、どこで知りましたか。</li><li>この版を、選んだ理由は。</li><li>ひとことあれば。</li></ol>
-
+<p class="sub2">お名前、メールアドレスなどの個人情報は、書かないでください（約1分、すべて任意です）。</p>
+<ol class="qs"><li>この本を、どこで知りましたか。</li><li>この版を、選んだ理由は。</li><li>お住まいの国・地域は。</li><li>次に読んでみたい作品は。</li><li>ひとことあれば。</li></ol>
 <h2>次の作品</h2>
 <p class="sub2">次の作品が出たら、お知らせします。</p>
 
