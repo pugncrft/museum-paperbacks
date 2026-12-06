@@ -157,7 +157,7 @@
  "site": {
   "home": "https://museumpaperbacks.com/",
   "survey_url": "",
-  "instagram_url": "",
+  "instagram_url": "https://www.instagram.com/basico.press/",
   "cf_beacon_token": "3f8822a30d504cbd8f5ac277ddc9a3b1",
   "_note": "survey_url=回答フォームのURL(空なら回答ボタンを出さない)。instagram_url=空なら案内文のみ。cf_beacon_token=Cloudflare Web Analyticsのトークン(空なら計測タグを入れない)。",
   "form_endpoint": "",
