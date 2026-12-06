@@ -153,5 +153,12 @@
    "order": 5
   }
  ],
- "_note2": "tagline(キャッチ一文)と contents(収録作品の配列)は任意。無ければ作品別ページでは表示しない。"
+ "_note2": "tagline(キャッチ一文)と contents(収録作品の配列)は任意。無ければ作品別ページでは表示しない。",
+ "site": {
+  "home": "https://museumpaperbacks.com/",
+  "survey_url": "",
+  "instagram_url": "",
+  "cf_beacon_token": "",
+  "_note": "survey_url=回答フォームのURL(空なら回答ボタンを出さない)。instagram_url=空なら案内文のみ。cf_beacon_token=Cloudflare Web Analyticsのトークン(空なら計測タグを入れない)。"
+ }
 }

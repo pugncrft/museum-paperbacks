@@ -48,7 +48,20 @@ def fix_alt(t,canon):
     import re
     t=re.sub(r'<link rel="canonical"[^>]*>(<link rel="alternate"[^>]*>)*','',t)
     return t
-BOOKCSS='''.bk{max-width:560px;margin:0 auto;padding:40px 0 8px;text-align:center}
+BOOKCSS='''.bk .thanks{font-size:15px;letter-spacing:.14em;line-height:2;margin-top:40px}
+.bk .sub2{font-size:12px;line-height:1.9;letter-spacing:.06em;color:var(--mute);margin-top:14px}
+.qs{list-style:decimal;padding:0 0 0 1.6em;margin:18px auto 0;max-width:22em;text-align:left;font-size:13px;line-height:2.1;letter-spacing:.06em;display:block}
+.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 4px 4px;font:500 11px/1 Montserrat,"Noto Serif JP",sans-serif;letter-spacing:.24em;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--fg)}
+.btn i{font-style:normal;margin-left:.8em}
+.buyd{margin-top:56px;text-align:left;border-top:1px solid var(--line)}
+.buyd summary{cursor:pointer;list-style:none;min-height:52px;display:flex;align-items:center;font-size:13px;letter-spacing:.08em}
+.buyd summary::-webkit-details-marker{display:none}
+.buyd summary::after{content:"\\25BE";margin-left:auto;color:var(--mute)}
+.buyd[open] summary::after{transform:rotate(180deg)}
+.buyd .sm{font-size:11px;color:var(--mute);margin-left:.6em}
+.bk .buyd .buy{margin-top:0}
+.bk h2+.sub2{margin-top:16px}
+.bk{max-width:560px;margin:0 auto;padding:40px 0 8px;text-align:center}
 .bk .home{font:500 11px/1 Montserrat,sans-serif;letter-spacing:.32em;color:var(--fg);text-decoration:none;text-indent:.32em;display:inline-block;padding:8px}
 .bk img.cover{display:block;width:min(64%,260px);height:auto;aspect-ratio:128/182;margin:36px auto 0;box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 30px -14px var(--sh)}
 .bk h1{font:400 clamp(22px,6vw,30px)/1.4 "Noto Serif JP",serif;letter-spacing:.2em;text-indent:.2em;margin-top:30px}
@@ -58,7 +71,7 @@ BOOKCSS='''.bk{max-width:560px;margin:0 auto;padding:40px 0 8px;text-align:cente
 .bk .cont{margin:22px auto 0;font-size:12px;line-height:2;letter-spacing:.08em;color:var(--mute)}
 .bk .cont b{font:500 10px/1 Montserrat,sans-serif;letter-spacing:.28em;display:block;margin-bottom:8px}
 .bk .cn{font-size:11px;line-height:1.9;letter-spacing:.04em;margin:12px auto 0;max-width:26em;text-align:left}
-.bk h2{font:500 11px/1 Montserrat,sans-serif;letter-spacing:.28em;color:var(--mute);padding-bottom:14px;border-bottom:1px solid var(--line);margin:56px 0 4px;text-align:left}
+.bk h2{font:500 11px/1 Montserrat,"Noto Serif JP",sans-serif;letter-spacing:.28em;color:var(--mute);padding-bottom:14px;border-bottom:1px solid var(--line);margin:56px 0 4px;text-align:left}
 .buy{display:block;padding:0;margin:0;list-style:none;text-align:left;grid-template-columns:none}
 .buy li a{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.06em;color:var(--fg)}
 .buy li a span:last-child{font:500 10px/1 Montserrat,sans-serif;letter-spacing:.2em;color:var(--mute)}
@@ -72,30 +85,41 @@ BOOKCSS='''.bk{max-width:560px;margin:0 auto;padding:40px 0 8px;text-align:cente
 .others .au{font-size:10px;letter-spacing:.08em;margin-top:2px}
 @media(max-width:420px){.others{grid-template-columns:repeat(2,1fr);gap:22px 14px}}
 '''
+def analytics():
+    tok=D.get('site',{}).get('cf_beacon_token','')
+    return ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"%s\"}'></script>"%tok) if tok else ''
 def book_page(b):
     t=open('tpl_ja.html',encoding='utf-8').read()
     head,_=t.split('<div class="wrap">',1)
-    head=fix_alt(head,None).replace('<title>MUSEUM PAPERBACKS</title>',f'<title>{html.escape(b["ja"])}｜{html.escape(b["au_ja"])}｜MUSEUM PAPERBACKS</title><meta name="description" content="{html.escape(b["ja"])}（{html.escape(b["au_ja"])}）。MUSEUM PAPERBACKS。お住まいの国のAmazonで購入できます。">')
-    head=head.replace('</style>',BOOKCSS+'</style><link rel="canonical" href="'+BASE+b['slug']+'/">',1)
-    e=html.escape
+    head=fix_alt(head,None).replace('<title>MUSEUM PAPERBACKS</title>',f'<title>{html.escape(b["ja"])}｜MUSEUM PAPERBACKS</title><meta name="robots" content="noindex">')
+    head=head.replace('</style>',BOOKCSS+'</style>',1)
+    e=html.escape;S=D.get('site',{})
     L=store_links(b,'ja')
     buy='<li class="main"><a href="https://www.amazon.co.jp/dp/%s" target="_blank" rel="noopener" data-store="jp" data-book="%s"><span>Amazon.co.jp（日本）</span><span>OPEN →</span></a></li>'%(b['asin'],b['slug'])
     buy+=''.join(f'<li><a href="{u}" target="_blank" rel="noopener" data-store="{sid}" data-book="{b["slug"]}"><span>{e(n)}</span><span>OPEN →</span></a></li>' for sid,n,u in L)
     tag=f'<p class="tag">{e(b["tagline"])}</p>' if b.get('tagline') else ''
-    cont=('<div class="cont"><b>CONTENTS</b>'+'<br>'.join(e(c) for c in b['contents'])+(('<p class="cn">※'+e(b['contents_note'])+'</p>') if b.get('contents_note') else '')+'</div>') if b.get('contents') else ''
     oth=''.join(f'<li><a href="../{o["slug"]}/"><img src="../{o["cover"]}" alt="{e(o["ja"])} 表紙" width="720" height="1024" loading="lazy"><span class="jp">{e(o["ja"])}</span><span class="au">{e(o["au_ja"])}</span></a></li>' for o in D['books'] if o['slug']!=b['slug'])
+    btn=(f'<a class="btn" href="{e(S["survey_url"])}" target="_blank" rel="noopener" data-act="survey" data-book="{b["slug"]}">回答する<i aria-hidden="true">→</i></a>') if S.get('survey_url') else ''
+    ig=(f'<a class="btn" href="{e(S["instagram_url"])}" target="_blank" rel="noopener" data-act="instagram" data-book="{b["slug"]}">Instagramを見る<i aria-hidden="true">→</i></a>') if S.get('instagram_url') else ''
     body=f'''<div class="wrap"><main class="bk">
-<a class="home" href="../">MUSEUM PAPERBACKS</a>
+<a class="home" href="{S.get('home','https://museumpaperbacks.com/')}">MUSEUM PAPERBACKS</a>
 <img class="cover" src="../{b['cover']}" alt="{e(b['ja'])} 表紙" width="720" height="1024">
 <h1>{e(b['ja'])}</h1><p class="ro">{e(b['ro'])}</p><p class="auth">{e(b['au_ja'])}</p>
-{tag}{cont}
-<h2>BUY</h2>
-<ul class="buy">{buy}</ul>
-<p class="note">お住まいの国のAmazonで購入できます。どの国でも、同じ日本語版（縦書き・B6変形）です。送料や到着日数は、国や注文によって異なります。</p>
+<p class="thanks">お買い上げ、ありがとうございます。</p>
+<h2>ひとこと、うかがえますか</h2>
+<p class="sub2">すべて任意です。お名前やメールアドレスは、うかがいません。</p>
+<ol class="qs"><li>この本を、どこで知りましたか。</li><li>この版を、選んだ理由は。</li><li>ひとことあれば。</li></ol>
+{btn}
+<h2>次の作品</h2>
+<p class="sub2">次の作品が出たら、お知らせします。</p>
+{ig}
 <h2>MORE FROM MUSEUM PAPERBACKS</h2>
 <ul class="others">{oth}</ul>
+<details class="buyd"><summary>各国のAmazonで購入する<span class="sm">（贈り物・他の国の方へ）</span></summary>
+<ul class="buy">{buy}</ul>
+<p class="note">どの国でも、同じ日本語版（縦書き・B6変形）です。送料や到着日数は、国や注文によって異なります。</p></details>
 </main>
-<footer><p>MUSEUM PAPERBACKS<br>© BASICO</p><p>本文は青空文庫の作品を底本としています。</p></footer></div></body></html>'''
+<footer><p>MUSEUM PAPERBACKS<br>© BASICO</p><p>本文は青空文庫の作品を底本としています。</p></footer></div>{analytics()}</body></html>'''
     return head+body
 import os
 for b in D['books']:
