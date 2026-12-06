@@ -57,6 +57,7 @@ BOOKCSS='''.bk{max-width:560px;margin:0 auto;padding:40px 0 8px;text-align:cente
 .bk .tag{font-size:14px;line-height:2;letter-spacing:.08em;margin:30px auto 0;max-width:24em}
 .bk .cont{margin:22px auto 0;font-size:12px;line-height:2;letter-spacing:.08em;color:var(--mute)}
 .bk .cont b{font:500 10px/1 Montserrat,sans-serif;letter-spacing:.28em;display:block;margin-bottom:8px}
+.bk .cn{font-size:11px;line-height:1.9;letter-spacing:.04em;margin:12px auto 0;max-width:26em;text-align:left}
 .bk h2{font:500 11px/1 Montserrat,sans-serif;letter-spacing:.28em;color:var(--mute);padding-bottom:14px;border-bottom:1px solid var(--line);margin:56px 0 4px;text-align:left}
 .buy{display:block;padding:0;margin:0;list-style:none;text-align:left;grid-template-columns:none}
 .buy li a{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.06em;color:var(--fg)}
@@ -81,7 +82,7 @@ def book_page(b):
     buy='<li class="main"><a href="https://www.amazon.co.jp/dp/%s" target="_blank" rel="noopener" data-store="jp" data-book="%s"><span>Amazon.co.jp（日本）</span><span>OPEN →</span></a></li>'%(b['asin'],b['slug'])
     buy+=''.join(f'<li><a href="{u}" target="_blank" rel="noopener" data-store="{sid}" data-book="{b["slug"]}"><span>{e(n)}</span><span>OPEN →</span></a></li>' for sid,n,u in L)
     tag=f'<p class="tag">{e(b["tagline"])}</p>' if b.get('tagline') else ''
-    cont=('<div class="cont"><b>CONTENTS</b>'+'<br>'.join(e(c) for c in b['contents'])+'</div>') if b.get('contents') else ''
+    cont=('<div class="cont"><b>CONTENTS</b>'+'<br>'.join(e(c) for c in b['contents'])+(('<p class="cn">※'+e(b['contents_note'])+'</p>') if b.get('contents_note') else '')+'</div>') if b.get('contents') else ''
     oth=''.join(f'<li><a href="../{o["slug"]}/"><img src="../{o["cover"]}" alt="{e(o["ja"])} 表紙" width="720" height="1024" loading="lazy"><span class="jp">{e(o["ja"])}</span><span class="au">{e(o["au_ja"])}</span></a></li>' for o in D['books'] if o['slug']!=b['slug'])
     body=f'''<div class="wrap"><main class="bk">
 <a class="home" href="../">MUSEUM PAPERBACKS</a>
