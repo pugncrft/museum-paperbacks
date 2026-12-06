@@ -42,7 +42,7 @@ def page(lang):
             t=t.replace('</header>','<p class="mini">The same Japanese-language edition is available in every store.</p></header>',1)
         else:
             t=t.replace('</header>','<p class="mini">お住まいの国のAmazonでも購入できます。</p></header>',1)
-    return t
+    return inject(t)
 BASE='https://museumpaperbacks.com/'
 def fix_alt(t,canon):
     import re
@@ -87,7 +87,9 @@ BOOKCSS='''.bk .thanks{font-size:15px;letter-spacing:.14em;line-height:2;margin-
 '''
 def analytics():
     tok=D.get('site',{}).get('cf_beacon_token','')
-    return ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"%s\"}'></script>"%tok) if tok else ''
+    return ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"%s\"}'></script><!-- End Cloudflare Web Analytics -->"%tok) if tok else ''
+def inject(h):
+    return h.replace('</head>',analytics()+'</head>',1) if analytics() else h
 def book_page(b):
     t=open('tpl_ja.html',encoding='utf-8').read()
     head,_=t.split('<div class="wrap">',1)
@@ -119,8 +121,8 @@ def book_page(b):
 <ul class="buy">{buy}</ul>
 <p class="note">どの国でも、同じ日本語版（縦書き・B6変形）です。送料や到着日数は、国や注文によって異なります。</p></details>
 </main>
-<footer><p>MUSEUM PAPERBACKS<br>© BASICO</p><p>本文は青空文庫の作品を底本としています。</p></footer></div>{analytics()}</body></html>'''
-    return head+body
+<footer><p>MUSEUM PAPERBACKS<br>© BASICO</p><p>本文は青空文庫の作品を底本としています。</p></footer></div></body></html>'''
+    return inject(head+'</head>'+body if '</head>' not in head else head+body)
 import os
 for b in D['books']:
     os.makedirs(b['slug'],exist_ok=True)
