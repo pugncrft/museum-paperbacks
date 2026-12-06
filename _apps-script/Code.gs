@@ -31,6 +31,16 @@ function setup() {
   Logger.log('準備ができました。シート「' + SHEET_ANSWERS + '」「' + SHEET_BOOKS + '」を作りました。');
 }
 
+/**
+ * 保存の動作確認用（手動で実行）。テスト用の1行を「回答」シートに追加する。確認したら、その行を削除する。
+ */
+function testSubmit() {
+  var res = doPost({ postData: { contents: JSON.stringify({
+    book: INITIAL_BOOKS[0], q1: 'その他', q1o: 'テスト送信', q2: ['価格'], q3: '日本',
+    q4: '', q5: 'これはテストです。削除してください。', website: '', t: 10000 } ) } });
+  Logger.log(res.getContent());
+}
+
 /** 動作確認用。ブラウザでウェブアプリのURLを開くと、{"ok":true,...} が表示される。 */
 function doGet() {
   return json_({ ok: true, service: 'museum-paperbacks-survey' });
