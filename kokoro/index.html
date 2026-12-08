@@ -42,6 +42,7 @@ details.stores ul li a{display:block;padding:11px 0;color:var(--fg);letter-spaci
 details.stores ul li:last-child a{border-bottom:0}
 details.stores ul li a:hover,details.stores ul li a:focus-visible{text-decoration:underline}
 .mini{font:400 11px/1.8 "Noto Serif JP",serif;letter-spacing:.06em;color:var(--mute);margin:14px auto 0}
+[hidden]{display:none!important}
 .sv{text-align:left;margin-top:26px}
 .sv fieldset{border:0;padding:0;margin:0 0 30px;min-width:0}
 .sv legend{padding:0;font-size:13px;line-height:1.9;letter-spacing:.06em;margin-bottom:8px}
@@ -104,8 +105,8 @@ details.stores ul li a:hover,details.stores ul li a:focus-visible{text-decoratio
 <img class="cover" src="../kokoro.jpg" alt="こころ 表紙" width="720" height="1024">
 <h1>こころ</h1><p class="ro">KOKORO</p><p class="auth">夏目漱石</p>
 <p class="thanks">お買い上げ、ありがとうございます。</p>
-<h2>ひとこと、うかがえますか</h2>
-<p class="sub2">お名前、メールアドレスなどの個人情報は、書かないでください（約1分、すべて任意です）。</p>
+<section class="ask"><h2 class="askhead">ひとこと、うかがえますか</h2>
+<p class="sub2 askhead">お名前、メールアドレスなどの個人情報は、書かないでください（約1分、すべて任意です）。</p>
 <form class="sv" data-endpoint="https://script.google.com/macros/s/AKfycbxbR3pWF9wHUbA9ha6aHYa2Ip2xqTbmCRxgW7eoTIWP-FZ3YSAnALJ5KN6Wg2c2ZdLFcA/exec" data-book="こころ" novalidate>
 <fieldset><legend>1. この本を、どこで知りましたか。<span class="hint">（1つ）</span></legend><div class="opts"><label><input type="radio" name="q1" value="Instagram"><span>Instagram</span></label><label><input type="radio" name="q1" value="Threads"><span>Threads</span></label><label><input type="radio" name="q1" value="Amazonで題名を検索して"><span>Amazonで題名を検索して</span></label><label><input type="radio" name="q1" value="知人の紹介"><span>知人の紹介</span></label><label><input type="radio" name="q1" value="書店・図書館"><span>書店・図書館</span></label><label><input type="radio" name="q1" value="その他"><span>その他</span></label></div><input class="oth" type="text" name="q1o" maxlength="100" hidden aria-label="その他の内容" autocomplete="off"></fieldset>
 <fieldset><legend>2. この版を選んだ理由は、何ですか。<span class="hint">（いくつでも）</span></legend><div class="opts"><label><input type="checkbox" name="q2" value="装丁・デザイン"><span>装丁・デザイン</span></label><label><input type="checkbox" name="q2" value="巻頭解説"><span>巻頭解説</span></label><label><input type="checkbox" name="q2" value="縦書きの日本語で読める"><span>縦書きの日本語で読める</span></label><label><input type="checkbox" name="q2" value="価格"><span>価格</span></label><label><input type="checkbox" name="q2" value="すぐ届く"><span>すぐ届く</span></label><label><input type="checkbox" name="q2" value="有名な作品だから"><span>有名な作品だから</span></label><label><input type="checkbox" name="q2" value="その他"><span>その他</span></label></div><input class="oth" type="text" name="q2o" maxlength="100" hidden aria-label="その他の内容" autocomplete="off"></fieldset>
@@ -117,7 +118,7 @@ details.stores ul li a:hover,details.stores ul li a:focus-visible{text-decoratio
 <button type="submit" class="btn send">送信する<i aria-hidden="true">→</i></button>
 <p class="priv">いただいた回答は、これからの本づくりの参考にするためだけに使い、Googleスプレッドシートに保存します。お名前、メールアドレス、IPアドレス、ブラウザの情報は、このサイトでは保存しません。自由記述の内容は、そのまま保存されます。回答の削除をご希望の場合は、<a href="https://www.instagram.com/basico.press/" target="_blank" rel="noopener">Instagram</a>のメッセージで、回答の内容をお知らせください。</p>
 </form>
-<div class="done" tabindex="-1" role="status" hidden><p>ありがとうございました。</p><p>いただいた声は、これからの本づくりの参考にします。</p></div>
+<div class="done" tabindex="-1" role="status" hidden><p>ご回答、ありがとうございました。</p><p>いただいた声は、これからの本づくりの参考にします。</p></div></section>
 <h2>次の作品</h2>
 <p class="sub2">次の作品が出たら、お知らせします。</p>
 <a class="btn" href="https://www.instagram.com/basico.press/" target="_blank" rel="noopener" data-act="instagram" data-book="kokoro">Instagramを見る<i aria-hidden="true">→</i></a>

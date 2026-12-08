@@ -115,9 +115,9 @@ def book_page(b):
 <img class="cover" src="../{b['cover']}" alt="{e(b['ja'])} 表紙" width="720" height="1024">
 <h1>{e(b['ja'])}</h1><p class="ro">{e(b['ro'])}</p><p class="auth">{e(b['au_ja'])}</p>
 <p class="thanks">お買い上げ、ありがとうございます。</p>
-<h2>ひとこと、うかがえますか</h2>
-<p class="sub2">お名前、メールアドレスなどの個人情報は、書かないでください（約1分、すべて任意です）。</p>
-{survey_block}
+<section class="ask"><h2 class="askhead">ひとこと、うかがえますか</h2>
+<p class="sub2 askhead">お名前、メールアドレスなどの個人情報は、書かないでください（約1分、すべて任意です）。</p>
+{survey_block}</section>
 <h2>次の作品</h2>
 <p class="sub2">次の作品が出たら、お知らせします。</p>
 {ig}

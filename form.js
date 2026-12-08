@@ -7,6 +7,7 @@
   var btn = form.querySelector('.send');
   var t0 = Date.now();
   var sending = false;
+  var sent = false;
   var FAIL = 'うまく送れませんでした。時間をおいて、もう一度お試しください。';
   var EMPTY = 'いずれか1つ以上、ご記入ください。';
 
@@ -34,7 +35,7 @@
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    if (sending) return;
+    if (sending || sent) return;
     msg.hidden = true;
     var q2 = Array.prototype.map.call(form.querySelectorAll('input[name="q2"]:checked'), function (i) { return i.value; });
     var p = {
@@ -66,8 +67,12 @@
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.ok === true) {
         form.hidden = true;
+        sent = true;
+        Array.prototype.forEach.call(document.querySelectorAll('.askhead'), function (el) { el.hidden = true; });
         done.hidden = false;
-        done.focus();
+        done.setAttribute('tabindex', '-1');
+        try { done.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) { done.scrollIntoView(); }
+        done.focus({ preventScroll: true });
         return;
       }
       if (j && j.error === 'empty') { show(EMPTY); } else { show(FAIL); }
@@ -76,8 +81,7 @@
     }).then(function () {
       if (timer) clearTimeout(timer);
       sending = false;
-      btn.disabled = false;
-      btn.removeAttribute('aria-busy');
+      if (!sent) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
     });
   });
 })();

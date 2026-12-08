@@ -24,9 +24,10 @@ def survey_html(title,endpoint,contact_html):
 <button type="submit" class="btn send">送信する<i aria-hidden="true">→</i></button>
 <p class="priv">いただいた回答は、これからの本づくりの参考にするためだけに使い、Googleスプレッドシートに保存します。お名前、メールアドレス、IPアドレス、ブラウザの情報は、このサイトでは保存しません。自由記述の内容は、そのまま保存されます。{contact_html}</p>
 </form>
-<div class="done" tabindex="-1" role="status" hidden><p>ありがとうございました。</p><p>いただいた声は、これからの本づくりの参考にします。</p></div>'''
+<div class="done" tabindex="-1" role="status" hidden><p>ご回答、ありがとうございました。</p><p>いただいた声は、これからの本づくりの参考にします。</p></div>'''
     return f
-CSS='''.sv{text-align:left;margin-top:26px}
+CSS='''[hidden]{display:none!important}
+.sv{text-align:left;margin-top:26px}
 .sv fieldset{border:0;padding:0;margin:0 0 30px;min-width:0}
 .sv legend{padding:0;font-size:13px;line-height:1.9;letter-spacing:.06em;margin-bottom:8px}
 .sv legend label{display:inline}
