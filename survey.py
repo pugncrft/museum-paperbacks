@@ -24,7 +24,7 @@ def survey_html(title,endpoint,contact_html):
 <button type="submit" class="btn send">送信する<i aria-hidden="true">→</i></button>
 <p class="priv">いただいた回答は、これからの本づくりの参考にするためだけに使い、Googleスプレッドシートに保存します。お名前、メールアドレス、IPアドレス、ブラウザの情報は、このサイトでは保存しません。自由記述の内容は、そのまま保存されます。{contact_html}</p>
 </form>
-<div class="done" tabindex="-1" role="status" hidden><p>ご回答、ありがとうございました。</p><p>いただいた声は、これからの本づくりの参考にします。</p></div>'''
+<div class="done" tabindex="-1" role="status" hidden><p>ご回答、ありがとうございました。</p><p><span class="ph">いただいた声は、</span><span class="ph">これからの本づくりの参考にします。</span></p></div>'''
     return f
 CSS='''[hidden]{display:none!important}
 .sv{text-align:left;margin-top:26px}
@@ -48,4 +48,6 @@ CSS='''[hidden]{display:none!important}
 .sv .priv a{color:var(--fg)}
 .done{margin-top:30px;font-size:14px;line-height:2.1;letter-spacing:.1em;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .done:focus{outline:none}
+.done p{text-wrap:balance}
+.done .ph{display:inline-block}
 '''
