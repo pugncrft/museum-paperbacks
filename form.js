@@ -16,13 +16,13 @@
     var oth = fs.querySelector('.oth');
     if (!oth) return;
     function sync() {
-      var on = false;
-      Array.prototype.forEach.call(fs.querySelectorAll('input[value="その他"]'), function (i) { if (i.checked) on = true; });
+      var on = false, key = oth.getAttribute('data-on') || 'その他';
+      Array.prototype.forEach.call(fs.querySelectorAll('input[type="radio"],input[type="checkbox"]'), function (i) { if (i.value === key && i.checked) on = true; });
       oth.hidden = !on;
     }
     fs.addEventListener('change', function (ev) {
       sync();
-      if (!oth.hidden && ev.target && ev.target.value === 'その他' && ev.target.checked) oth.focus();
+      if (!oth.hidden && ev.target && ev.target.value === (oth.getAttribute('data-on') || 'その他') && ev.target.checked) oth.focus();
     });
   });
 
@@ -43,11 +43,12 @@
       q1: checked('q1'), q1o: val('q1o'),
       q2: q2, q2o: val('q2o'),
       q3: checked('q3'),
+      q6: checked('q6'), q6o: val('q6o'),
       q4: val('q4'), q5: val('q5'),
       website: val('website'),
       t: Date.now() - t0
     };
-    if (!p.q1 && !p.q2.length && !p.q3 && !p.q4.trim() && !p.q5.trim()) { show(EMPTY); return; }
+    if (!p.q1 && !p.q2.length && !p.q3 && !p.q6 && !p.q4.trim() && !p.q5.trim()) { show(EMPTY); return; }
 
     sending = true;
     btn.disabled = true;

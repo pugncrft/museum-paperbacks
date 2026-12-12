@@ -11,16 +11,20 @@
 var SHEET_ANSWERS = '回答';
 var SHEET_BOOKS = '作品';
 var HEADERS = ['受信日時', '作品名', 'Q1 どこで知ったか', 'Q1 その他', 'Q2 この版を選んだ理由',
-               'Q2 その他', 'Q3 お住まいの国・地域', 'Q4 次に読みたい作品', 'Q5 ひとこと'];
+               'Q2 その他', 'Q3 お住まいの国・地域', 'Q4 次に読みたい作品', 'Q5 ひとこと', 'Q6 本の状態', 'Q6 気になる点'];
 var INITIAL_BOOKS = ['こころ', '人間失格', '檸檬', '山月記', '羅生門'];
 
 // ページ（form.js / 作品別ページ）の選択肢と、完全に同じ文字列にすること。
-var Q1_OPTIONS = ['Instagram', 'Threads', 'Amazonで題名を検索して', '知人の紹介', '書店・図書館', 'その他'];
+var Q1_OPTIONS = ['Instagram', 'Threads', 'Amazonで題名を検索して', '知人の紹介', '書店・図書館',
+                   '日本語学習のコミュニティ（読書会、Redditなど）', '補習授業校・日本人会', 'その他'];
 var Q2_OPTIONS = ['装丁・デザイン', '巻頭解説', '縦書きの日本語で読める', '価格', 'すぐ届く', '有名な作品だから', 'その他'];
 var Q3_OPTIONS = ['日本', 'ドイツ', 'イギリス', 'アメリカ', 'オーストラリア', 'ポーランド', 'その他'];
 
+var Q6_OPTIONS = ['問題なし', '気になる点あり'];
+
 var LIMIT_SHORT = 100;   // 短い記入欄の上限（文字）
 var LIMIT_LONG = 1000;   // 長い記入欄の上限（文字）
+var LIMIT_NOTE = 500;    // Q6 気になる点の上限（文字）
 var LIMIT_BOOK = 40;
 var MIN_ELAPSED_MS = 3000; // 表示から送信までの最短時間
 var MAX_BODY = 8000;       // 受け取る本文の上限（文字）
@@ -36,7 +40,7 @@ function setup() {
  */
 function testSubmit() {
   var res = doPost({ postData: { contents: JSON.stringify({
-    book: INITIAL_BOOKS[0], q1: 'その他', q1o: 'テスト送信', q2: ['価格'], q3: '日本',
+    book: INITIAL_BOOKS[0], q1: 'その他', q1o: 'テスト送信', q2: ['価格'], q3: '日本', q6: '気になる点あり', q6o: 'テスト（裏表紙の下端）',
     q4: '', q5: 'これはテストです。削除してください。', website: '', t: 10000 } ) } });
   Logger.log(res.getContent());
 }
@@ -96,10 +100,15 @@ function validate_(d) {
   var q5 = text_(d.q5, LIMIT_LONG, false);
   if (q5 === null) return { ok: false, error: 'too_long' };
 
-  if (!q1 && q2.length === 0 && !q3 && !q4 && !q5) return { ok: false, error: 'empty' };
+  var q6 = text_(d.q6, 60);
+  if (q6 === null || (q6 && Q6_OPTIONS.indexOf(q6) < 0)) return { ok: false, error: 'invalid_q6' };
+  var q6o = '';
+  if (q6 === '気になる点あり') { q6o = text_(d.q6o, LIMIT_NOTE, false); if (q6o === null) return { ok: false, error: 'too_long' }; }
+
+  if (!q1 && q2.length === 0 && !q3 && !q4 && !q5 && !q6) return { ok: false, error: 'empty' };
 
   var stamp = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd HH:mm:ss');
-  return { ok: true, values: [stamp, book, q1, q1o, q2.join('、'), q2o, q3, q4, q5] };
+  return { ok: true, values: [stamp, book, q1, q1o, q2.join('、'), q2o, q3, q4, q5, q6, q6o] };
 }
 
 /**
@@ -156,6 +165,12 @@ function ensureSheets_() {
   if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
     sheet.setFrozenRows(1);
+  } else {
+    // 列を後から足したときのため：見出しが空の列にだけ、見出しを書く（既存の見出しは変えない）
+    var head = sheet.getRange(1, 1, 1, HEADERS.length).getValues()[0];
+    for (var c = 0; c < HEADERS.length; c++) {
+      if (!head[c]) sheet.getRange(1, c + 1).setValue(HEADERS[c]).setFontWeight('bold');
+    }
   }
   return sheet;
 }

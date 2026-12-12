@@ -1,16 +1,20 @@
 """作品別ページのアンケートフォーム(HTML と CSS)。選択肢は _apps-script/Code.gs と同じ文字列にすること。"""
 import html
-Q1=['Instagram','Threads','Amazonで題名を検索して','知人の紹介','書店・図書館','その他']
+Q1=['Instagram','Threads','Amazonで題名を検索して','知人の紹介','書店・図書館','日本語学習のコミュニティ（読書会、Redditなど）','補習授業校・日本人会','その他']
 Q2=['装丁・デザイン','巻頭解説','縦書きの日本語で読める','価格','すぐ届く','有名な作品だから','その他']
+Q6=['問題なし','気になる点あり']
 Q3=['日本','ドイツ','イギリス','アメリカ','オーストラリア','ポーランド','その他']
 e=html.escape
-def _opts(name,vals,kind,other_name=None):
+def _opts(name,vals,kind,other_name=None,on='その他',tag='input',ph=''):
     s='<div class="opts">'
     for v in vals:
         s+=f'<label><input type="{kind}" name="{name}" value="{e(v)}"><span>{e(v)}</span></label>'
     s+='</div>'
     if other_name:
-        s+=f'<input class="oth" type="text" name="{other_name}" maxlength="100" hidden aria-label="その他の内容" autocomplete="off">'
+        if tag=='textarea':
+            s+=f'<textarea class="oth" name="{other_name}" rows="3" maxlength="500" hidden data-on="{e(on)}" aria-label="気になる点の内容" placeholder="{e(ph)}"></textarea>'
+        else:
+            s+=f'<input class="oth" type="text" name="{other_name}" maxlength="100" hidden data-on="{e(on)}" aria-label="その他の内容" autocomplete="off">'
     return s
 def survey_html(title,endpoint,contact_html):
     f=f'''<form class="sv" data-endpoint="{e(endpoint)}" data-book="{e(title)}" novalidate>
@@ -19,6 +23,7 @@ def survey_html(title,endpoint,contact_html):
 <fieldset><legend>3. お住まいの国・地域<span class="hint">（1つ）</span></legend>{_opts('q3',Q3,'radio')}</fieldset>
 <fieldset><legend><label for="q4">4. 次に読んでみたい作品があれば、教えてください。</label></legend><input id="q4" class="txt" type="text" name="q4" maxlength="100" autocomplete="off" aria-describedby="q4h"><p id="q4h" class="hint2">作者名でも、題名でも、かまいません。</p></fieldset>
 <fieldset><legend><label for="q5">5. ひとこと、あれば。</label></legend><textarea id="q5" class="txt" name="q5" rows="5" maxlength="1000"></textarea></fieldset>
+<fieldset><legend>6. 本の状態（印刷・製本）に、気になる点はありましたか。<span class="hint">（1つ）</span></legend>{_opts('q6',Q6,'radio','q6o','気になる点あり','textarea','どのような点か、教えてください。')}</fieldset>
 <p class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
 <p class="msg" role="alert" hidden></p>
 <button type="submit" class="btn send">送信する<i aria-hidden="true">→</i></button>
