@@ -151,6 +151,19 @@
         "偸盗"
       ],
       "order": 5
+    },
+    {
+      "slug": "gingatetsudo",
+      "ro": "GINGA TETSUDO NO YORU",
+      "ja": "銀河鉄道の夜",
+      "au_ja": "宮沢賢治",
+      "au_en": "Miyazawa Kenji",
+      "title_en": "Night on the Galactic Railroad",
+      "asin": "",
+      "cover": "gingatetsudo.jpg",
+      "status": "coming_soon",
+      "stores": {},
+      "order": 6
     }
   ],
   "_note2": "tagline(キャッチ一文)と contents(収録作品の配列)は任意。無ければ作品別ページでは表示しない。",

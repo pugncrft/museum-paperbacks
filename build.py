@@ -16,7 +16,17 @@ def store_links(b,lang):
         url=v.get('url') or f"https://www.{ST[sid]['host']}/dp/{b['asin']}"
         out.append((sid,ST[sid][lang],url))
     return out
+def card_soon(b,lang):
+    e=html.escape
+    if lang=='ja':
+        alt=f"{b['ja']} 表紙";img=b['cover']
+        titles=f'<span class="jp">{b["ja"]}</span><span class="au">{b["au_ja"]}</span><span class="cta">COMING SOON</span>'
+    else:
+        alt=f"{b['ro'].title()} cover";img='../'+b['cover']
+        titles=f'<span class="jp">{b["ro"]}</span><span class="au">{b["au_en"]}<br>{b["title_en"]} · {b["ja"]}</span><span class="cta">COMING SOON</span>'
+    return f'<li class="book cs"><div>\n<img src="{img}" alt="{e(alt)}" width="720" height="1024" loading="lazy">\n{titles}</div></li>'
 def card(b,lang):
+    if b.get('status')=='coming_soon': return card_soon(b,lang)
     asin=b['asin'];jp=f"https://www.amazon.co.jp/dp/{asin}"
     ro=b['ro'];e=html.escape
     if lang=='ja':
@@ -98,10 +108,10 @@ def book_page(b):
     head=head.replace('</style>',BOOKCSS+'</style>',1)
     e=html.escape;S=D.get('site',{})
     L=store_links(b,'ja')
-    buy='<li class="main"><a href="https://www.amazon.co.jp/dp/%s" target="_blank" rel="noopener" data-store="jp" data-book="%s"><span>Amazon.co.jp（日本）</span><span>OPEN →</span></a></li>'%(b['asin'],b['slug'])
+    buy='' if b.get('status')=='coming_soon' else '<li class="main"><a href="https://www.amazon.co.jp/dp/%s" target="_blank" rel="noopener" data-store="jp" data-book="%s"><span>Amazon.co.jp（日本）</span><span>OPEN →</span></a></li>'%(b['asin'],b['slug'])
     buy+=''.join(f'<li><a href="{u}" target="_blank" rel="noopener" data-store="{sid}" data-book="{b["slug"]}"><span>{e(n)}</span><span>OPEN →</span></a></li>' for sid,n,u in L)
     tag=f'<p class="tag">{e(b["tagline"])}</p>' if b.get('tagline') else ''
-    oth=''.join(f'<li><a href="../{o["slug"]}/"><img src="../{o["cover"]}" alt="{e(o["ja"])} 表紙" width="720" height="1024" loading="lazy"><span class="jp">{e(o["ja"])}</span><span class="au">{e(o["au_ja"])}</span></a></li>' for o in D['books'] if o['slug']!=b['slug'])
+    oth=''.join(f'<li><a href="../{o["slug"]}/"><img src="../{o["cover"]}" alt="{e(o["ja"])} 表紙" width="720" height="1024" loading="lazy"><span class="jp">{e(o["ja"])}</span><span class="au">{e(o["au_ja"])}</span></a></li>' for o in D['books'] if o['slug']!=b['slug'] and o.get('status')!='coming_soon')
     btn=(f'<a class="btn" href="{e(S["survey_url"])}" target="_blank" rel="noopener" data-act="survey" data-book="{b["slug"]}">回答する<i aria-hidden="true">→</i></a>') if S.get('survey_url') else ''
     ig=(f'<a class="btn" href="{e(S["instagram_url"])}" target="_blank" rel="noopener" data-act="instagram" data-book="{b["slug"]}">Instagramを見る<i aria-hidden="true">→</i></a>') if S.get('instagram_url') else ''
     ep=S.get('form_endpoint','')
@@ -110,6 +120,9 @@ def book_page(b):
         survey_block=survey.survey_html(b['ja'],ep,ct)
     else:
         survey_block='<ol class="qs"><li>この本を、どこで知りましたか。</li><li>この版を、選んだ理由は。</li><li>お住まいの国・地域は。</li><li>次に読んでみたい作品は。</li><li>ひとことあれば。</li></ol>'
+    buyblock='' if b.get('status')=='coming_soon' else f'''<details class="buyd"><summary>各国のAmazonで購入する<span class="sm">（贈り物・他の国の方へ）</span></summary>
+<ul class="buy">{buy}</ul>
+<p class="note">どの国でも、同じ日本語版（縦書き・B6変形）です。送料や到着日数は、国や注文によって異なります。</p></details>'''
     body=f'''<div class="wrap"><main class="bk">
 <a class="home" href="{S.get('home','https://museumpaperbacks.com/')}">MUSEUM PAPERBACKS</a>
 <img class="cover" src="../{b['cover']}" alt="{e(b['ja'])} 表紙" width="720" height="1024">
@@ -123,9 +136,7 @@ def book_page(b):
 {ig}
 <h2>MORE FROM MUSEUM PAPERBACKS</h2>
 <ul class="others">{oth}</ul>
-<details class="buyd"><summary>各国のAmazonで購入する<span class="sm">（贈り物・他の国の方へ）</span></summary>
-<ul class="buy">{buy}</ul>
-<p class="note">どの国でも、同じ日本語版（縦書き・B6変形）です。送料や到着日数は、国や注文によって異なります。</p></details>
+{buyblock}
 </main>
 <footer><p>MUSEUM PAPERBACKS<br>© BASICO</p><p>本文は青空文庫の作品を底本としています。</p></footer></div>{'<script defer src="../form.js"></script>' if ep else ''}</body></html>'''
     return inject(head+'</head>'+body if '</head>' not in head else head+body)
