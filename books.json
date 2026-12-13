@@ -159,11 +159,18 @@
       "au_ja": "宮沢賢治",
       "au_en": "Miyazawa Kenji",
       "title_en": "Night on the Galactic Railroad",
-      "asin": "",
+      "asin": "B0HVXCQSV8",
       "cover": "gingatetsudo.jpg",
-      "status": "coming_soon",
       "stores": {},
-      "order": 6
+      "order": 6,
+      "tagline": "ほんとうのさいわいとは、何なのか。",
+      "contents": [
+        "銀河鉄道の夜",
+        "雁の童子",
+        "虔十公園林",
+        "土神ときつね",
+        "烏の北斗七星"
+      ]
     }
   ],
   "_note2": "tagline(キャッチ一文)と contents(収録作品の配列)は任意。無ければ作品別ページでは表示しない。",
