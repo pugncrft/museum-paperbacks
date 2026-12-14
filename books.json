@@ -161,7 +161,13 @@
       "title_en": "Night on the Galactic Railroad",
       "asin": "B0HVXCQSV8",
       "cover": "gingatetsudo.jpg",
-      "stores": {},
+      "stores": {
+        "us": "ok",
+        "uk": "ok",
+        "de": "ok",
+        "au": "ok",
+        "pl": "ok"
+      },
       "order": 6,
       "tagline": "ほんとうのさいわいとは、何なのか。",
       "contents": [
