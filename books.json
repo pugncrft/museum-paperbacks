@@ -177,6 +177,19 @@
         "土神ときつね",
         "烏の北斗七星"
       ]
+    },
+    {
+      "slug": "meros",
+      "ro": "HASHIRE MEROS",
+      "ja": "走れメロス",
+      "au_ja": "太宰治",
+      "au_en": "Dazai Osamu",
+      "title_en": "Run, Melos!",
+      "asin": "",
+      "cover": "meros.jpg",
+      "status": "coming_soon",
+      "stores": {},
+      "order": 7
     }
   ],
   "_note2": "tagline(キャッチ一文)と contents(収録作品の配列)は任意。無ければ作品別ページでは表示しない。",
