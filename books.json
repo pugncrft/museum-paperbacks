@@ -187,7 +187,13 @@
       "title_en": "Run, Melos!",
       "asin": "B0HWDN9PH3",
       "cover": "meros.jpg",
-      "stores": {},
+      "stores": {
+        "us": "ok",
+        "uk": "ok",
+        "de": "ok",
+        "au": "ok",
+        "pl": "ok"
+      },
       "order": 7,
       "tagline": "信じられているから走るのだ。",
       "contents": [
