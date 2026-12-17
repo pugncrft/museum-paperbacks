@@ -185,11 +185,22 @@
       "au_ja": "太宰治",
       "au_en": "Dazai Osamu",
       "title_en": "Run, Melos!",
-      "asin": "",
+      "asin": "B0HWDN9PH3",
       "cover": "meros.jpg",
-      "status": "coming_soon",
       "stores": {},
-      "order": 7
+      "order": 7,
+      "tagline": "信じられているから走るのだ。",
+      "contents": [
+        "走れメロス",
+        "黄金風景",
+        "満願",
+        "葉桜と魔笛",
+        "老ハイデルベルヒ",
+        "駈込み訴え",
+        "帰去来",
+        "トカトントン",
+        "待つ"
+      ]
     }
   ],
   "_note2": "tagline(キャッチ一文)と contents(収録作品の配列)は任意。無ければ作品別ページでは表示しない。",
