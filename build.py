@@ -16,6 +16,28 @@ def store_links(b,lang):
         url=v.get('url') or f"https://www.{ST[sid]['host']}/dp/{b['asin']}"
         out.append((sid,ST[sid][lang],url))
     return out
+
+SITE='https://museumpaperbacks.com/'
+OGIMG=SITE+'og.jpg'
+def seo(title,desc,url,lang,ld=False,robots=''):
+    e=lambda x:html.escape(x,quote=True)
+    out=f'<title>{e(title)}</title><meta name="description" content="{e(desc)}">'
+    if robots: out+=f'<meta name="robots" content="{robots}">'
+    out+=(f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
+          f'<meta property="og:type" content="website"><meta property="og:url" content="{url}">'
+          f'<meta property="og:image" content="{OGIMG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+          f'<meta property="og:site_name" content="MUSEUM PAPERBACKS"><meta property="og:locale" content="{"ja_JP" if lang=="ja" else "en_US"}">'
+          f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{OGIMG}">')
+    if ld:
+        data={"@context":"https://schema.org","@type":"Organization","name":"MUSEUM PAPERBACKS","alternateName":"ミュージアムペーパーバックス","url":SITE,"sameAs":["https://www.instagram.com/basico.press/"]}
+        out+='<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False)+'</script>'
+    return out
+TOP={'ja':('MUSEUM PAPERBACKS｜近代日本文学の小さな美術館','本棚を、小さな美術館に。著作権の切れた近代日本文学を、図録のような佇まいのペーパーバックにする独立レーベル。作品一覧とAmazonの購入先。',SITE),
+     'en':('MUSEUM PAPERBACKS — Japanese literature in the original','Independent Japanese label publishing public-domain modern Japanese literature in the original text, as paperbacks. Find editions on Amazon in many countries.',SITE+'en/')}
+def book_desc(b):
+    d=f"{b['au_ja']}『{b['ja']}』のペーパーバック版。著作権の切れた原文を、巻頭解説つきで収録。"
+    d+=("収録作品：" + "、".join(b['contents']) + "。") if b.get('contents') else "縦書き、B6変形。"
+    return d
 def card_soon(b,lang):
     e=html.escape
     if lang=='ja':
@@ -48,6 +70,8 @@ def page(lang):
     books='\n'.join(card(b,lang) for b in D['books'])
     any_=any(store_links(b,lang) for b in D['books'])
     t=t.replace('<!--BOOKS-->',books)
+    tt,dd,uu=TOP[lang]
+    t=t.replace('<title>MUSEUM PAPERBACKS</title><!--SEO-->',seo(tt,dd,uu,lang,ld=(lang=='ja')),1)
     if any_:
         if lang=='en':
             t=t.replace('</header>','<p class="mini">The same Japanese-language edition is available in every store.</p></header>',1)
@@ -104,7 +128,8 @@ def inject(h):
 def book_page(b):
     t=open('tpl_ja.html',encoding='utf-8').read()
     head,_=t.split('<div class="wrap">',1)
-    head=fix_alt(head,None).replace('<title>MUSEUM PAPERBACKS</title>',f'<title>{html.escape(b["ja"])}｜MUSEUM PAPERBACKS</title><meta name="robots" content="noindex">')
+    burl=f"{SITE}{b['slug']}/"
+    head=fix_alt(head,None).replace('<title>MUSEUM PAPERBACKS</title><!--SEO-->',seo(f"『{b['ja']}』{b['au_ja']}｜MUSEUM PAPERBACKS",book_desc(b),burl,'ja',robots='noindex')+f'<link rel="canonical" href="{burl}">')
     head=head.replace('</style>',BOOKCSS+'</style>',1)
     e=html.escape;S=D.get('site',{})
     L=store_links(b,'ja')
