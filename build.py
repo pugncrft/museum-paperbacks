@@ -70,6 +70,7 @@ def page(lang):
     books='\n'.join(card(b,lang) for b in D['books'])
     any_=any(store_links(b,lang) for b in D['books'])
     t=t.replace('<!--BOOKS-->',books)
+    t=t.replace('</style>','footer .op{margin-top:22px;line-height:2}footer .op a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}</style>',1)
     tt,dd,uu=TOP[lang]
     t=t.replace('<title>MUSEUM PAPERBACKS</title><!--SEO-->',seo(tt,dd,uu,lang,ld=(lang=='ja')),1)
     if any_:
