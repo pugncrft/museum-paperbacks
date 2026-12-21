@@ -78,7 +78,7 @@ def menu(lang,cur):
     lab='メニュー' if lang=='ja' else 'Menu'
     home,ab=('./','about/') if cur=='home' else ('../','./')
     if cur=='home': home,ab='./','about/'
-    hl='トップ' if lang=='ja' else 'Home'
+    hl='Home'
     ca=' aria-current="page"'
     return (f'<details class="menu"><summary aria-label="{lab}"><i></i><i></i><i></i></summary><nav class="mp" aria-label="{lab}">'
             f'<a href="{home}"{ca if cur=="home" else ""}>{hl}</a><a href="{ab}"{ca if cur=="about" else ""}>About</a></nav></details>')
