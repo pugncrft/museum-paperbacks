@@ -29,7 +29,7 @@ def seo(title,desc,url,lang,ld=False,robots=''):
           f'<meta property="og:site_name" content="MUSEUM PAPERBACKS"><meta property="og:locale" content="{"ja_JP" if lang=="ja" else "en_US"}">'
           f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{OGIMG}">')
     if ld:
-        data={"@context":"https://schema.org","@type":"Organization","name":"MUSEUM PAPERBACKS","alternateName":"ミュージアムペーパーバックス","url":SITE,"sameAs":["https://www.instagram.com/basico.press/"]}
+        data={"@context":"https://schema.org","@type":"Organization","name":"MUSEUM PAPERBACKS","alternateName":"ミュージアムペーパーバックス","url":SITE,"sameAs":["https://www.instagram.com/basico.press/"],"parentOrganization":{"@type":"Organization","name":"BASICO","founder":{"@type":"Person","name":"小林大悟","alternateName":"Daigo Kobayashi","jobTitle":"代表"}}}
         out+='<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False)+'</script>'
     return out
 TOP={'ja':('MUSEUM PAPERBACKS｜近代日本文学の小さな美術館','本棚を、小さな美術館に。著作権の切れた近代日本文学を、図録のような佇まいのペーパーバックにする独立レーベル。作品一覧とAmazonの購入先。',SITE),
@@ -65,12 +65,85 @@ def card(b,lang):
         items=''.join(f'<li><a href="{u}" target="_blank" rel="noopener" data-store="{sid}" data-book="{b["slug"]}">{e(n)}</a></li>' for sid,n,u in L)
         s+=f'\n<details class="stores" name="stores"><summary>{sum_}</summary><ul>{items}</ul></details>'
     return s+'</li>'
+
+MENUCSS=('.menu{position:absolute;top:10px;left:8px;z-index:20}.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}'
+ '.menu summary::-webkit-details-marker{display:none}.menu summary i{display:block;width:20px;height:1px;background:var(--fg);transition:transform .25s,opacity .2s}'
+ '.menu[open] summary i:nth-child(1){transform:translateY(6px) rotate(45deg)}.menu[open] summary i:nth-child(2){opacity:0}.menu[open] summary i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}'
+ '.menu summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}'
+ '.menu .mp{position:absolute;top:46px;left:0;min-width:190px;background:var(--bg);border:1px solid var(--line);padding:2px 18px;box-shadow:0 10px 24px -14px var(--sh)}'
+ '.menu .mp a{display:block;padding:15px 0;font:500 11px/1 Montserrat,"Noto Serif JP",sans-serif;letter-spacing:.22em;color:var(--fg);text-decoration:none}'
+ '.menu .mp a:hover,.menu .mp a:focus-visible{text-decoration:underline;text-underline-offset:4px}.menu .mp a[aria-current]{border-bottom:1px solid var(--fg)}')
+MENUJS="<script>(function(){var m=document.querySelector('details.menu');if(!m)return;document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();</script>"
+def menu(lang,href,cur=False):
+    lab='メニュー' if lang=='ja' else 'Menu'
+    c=' aria-current="page"' if cur else ''
+    return f'<details class="menu"><summary aria-label="{lab}"><i></i><i></i><i></i></summary><nav class="mp" aria-label="{lab}"><a href="{href}"{c}>About</a></nav></details>'
+
+ABOUT={
+'ja':dict(
+ title='MUSEUM PAPERBACKS について｜近代日本文学の小さな美術館',
+ desc='MUSEUM PAPERBACKSは、富山県を拠点とするBASICO（代表：小林大悟）が運営する、近代日本文学のレーベル。コンセプト、本のつくり、運営について。',
+ h1='MUSEUM PAPERBACKS について',tag='本棚を、小さな美術館に。',
+ intro=['絵画や彫刻には、美術館という場所があります。けれど文学には、作品を集めて並べる場所がありません。それなら、読者それぞれの自宅こそが、文学の美術館なのではないか。そうであるなら、そこに収められる本は、美術館の所蔵品のように、洗練された姿であるべきではないか。MUSEUM PAPERBACKS は、そんな思いから始まった、日本近代文学のレーベルです。'],
+ secs=[
+ ('はじまり',['10代のころから、近代文学に親しんできました。もう一度読み直したくなり、古本を何冊か買いましたが、判型もデザインもばらばらで、本棚がちぐはぐになるのが気になりました。『こころ』を青空文庫で読み返しているうちに、やはり紙で読みたいと思い、「それなら、自分で納得のいく紙の本をつくろう」と考えたのが、このレーベルの出発点です。']),
+ ('本のつくり',['B6変形（128×182mm）の縦書きです。本文はクリーム色の紙に、新仮名づかいで組み、漢字は基本的に新字体としています（一部は旧字です）。ふりがなは、底本に準じています。表紙はマット仕上げで、カバーも帯もありません。','各巻の巻頭には、約2ページの解説を収めています。MUSEUM PAPERBACKS による書き下ろしです。底本は、各巻の奥付に記載しています。','いちばん大切にしたのは、文字の読みやすさです。文学にふれてこなかった方でも、すらすらと読み進められるよう、文字の大きさや行の間隔、余白を整えました。表紙は、部屋に置いても生活感が出ず、ヨーロッパや北欧のインテリアにもなじむ装丁を目指しました。']),
+ ('読んでほしい人',['近代文学がもともと好きな方にも、まだ手に取ったことのない方にも。昔の作品には、いまにも通じる悩みや感覚があります。情報があふれ、本質が見えにくい時代だからこそ、近代文学を読むことで、物事の真ん中にあるものに、目を向けやすくなると考えています。各巻の巻頭解説は、「『作品名』を、いま読むために」という見出しで始まります。','国が違っても、人間の本質は変わらないと思っています。日本の読者にも、海外の読者にも、感じてほしいことは同じです。']),
+ ('運営',['MUSEUM PAPERBACKS は、富山県を拠点とする BASICO（代表：小林大悟）が運営しています。本は Amazon（日本、米国、英国、ドイツ、オーストラリア、ポーランドなど）で販売しており、このサイトでは販売していません。'])],
+ close='好きな一冊から、あなたの小さな美術館を。',back='作品一覧へ戻る',
+ url=SITE+'about/',other=SITE+'en/about/',otherhref='../en/about/',home='../'),
+'en':dict(
+ title='About MUSEUM PAPERBACKS — Modern Japanese literature in the original',
+ desc='MUSEUM PAPERBACKS is an imprint of modern Japanese literature run by BASICO (Representative: Daigo Kobayashi) in Toyama, Japan. About the concept, the books and who we are.',
+ h1='About MUSEUM PAPERBACKS',tag='Make your bookshelf a small museum.',
+ intro=["Paintings and sculptures have museums. Literature has no such place to gather its works. But perhaps each reader’s home is the museum of literature. If so, the books kept there should be as refined as pieces in a museum collection. MUSEUM PAPERBACKS began with that thought, as an imprint of modern Japanese literature."],
+ secs=[
+ ('How it began',["I have loved modern Japanese literature since my teens. When I wanted to reread some of it, I bought a few secondhand books, but their sizes and designs didn’t match, and my shelf looked uneven. While rereading Kokoro on Aozora Bunko, I realized I wanted to read it on paper. So I decided to make a paper book I could be satisfied with. That is where this imprint started."]),
+ ('About the books',[['Format: B6 variant (128 × 182 mm), set vertically','Text: cream paper; modern kana usage; mostly modern kanji forms, with some older forms; furigana follows the source text','Cover: matte finish, with no dust jacket or obi band','Each volume opens with a commentary of about two pages, written for MUSEUM PAPERBACKS','The source text is listed in the colophon of each volume','The books are in Japanese. They are the originals, not translations.'],'Readability was our first priority, so that even readers new to literature can read comfortably. The covers are designed to blend into a room without looking cluttered, including European and Scandinavian interiors.']),
+ ('For whom',['For readers who already love modern literature, and for those who have not yet picked it up. These works carry worries and feelings that still ring true today. In an age of too much information, reading them may help us see what lies at the center of things. Each volume’s commentary opens under a heading in the form “Reading [Title] Now.” We believe human nature does not change from country to country, so we hope readers in Japan and elsewhere will feel the same things.']),
+ ('Who we are',['MUSEUM PAPERBACKS is run by BASICO (Representative: Daigo Kobayashi), based in Toyama Prefecture, Japan. Our books are sold on Amazon (Japan, the US, the UK, Germany, Australia, Poland and others). We do not sell on this site.'])],
+ close='One book at a time, a small museum of your own.',back='Back to the books',
+ url=SITE+'en/about/',other=SITE+'about/',otherhref='../../about/',home='../'),
+}
+ABOUTCSS=('.ab{max-width:34em;margin:0 auto;padding:0 0 8px}.ab .logo{display:inline-block;color:var(--fg);text-decoration:none;padding:8px}'
+ '.ab h1{font:400 clamp(20px,5.6vw,28px)/1.5 "Noto Serif JP",serif;letter-spacing:.18em;text-indent:.18em;text-align:center}'
+ '.ab .tg{font-size:clamp(15px,4vw,17px);line-height:2;letter-spacing:.14em;text-align:center;margin-top:22px}'
+ '.ab h2{font:500 12px/1.4 Montserrat,"Noto Serif JP",sans-serif;letter-spacing:.24em;color:var(--mute);padding-bottom:14px;border-bottom:1px solid var(--line);margin:56px 0 22px}'
+ '.ab p{font-size:14px;line-height:2.15;letter-spacing:.05em}.ab p+p{margin-top:1.1em}.ab .in{margin-top:34px}'
+ '.ab ul{display:block;list-style:disc;padding:0 0 0 1.3em;margin:0 0 1.1em}.ab ul li{font-size:14px;line-height:1.9;letter-spacing:.03em;margin:7px 0}'
+ '.ab .cl{font-size:clamp(18px,4.8vw,24px);line-height:1.9;letter-spacing:.16em;text-align:center;margin:84px 0 0}'
+ '.ab .bk2{text-align:center;margin-top:48px}.ab .bk2 a{display:inline-flex;align-items:center;min-height:48px;font:500 11px/1 Montserrat,"Noto Serif JP",sans-serif;letter-spacing:.2em;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--fg)}'
+ '.ab header{padding:48px 0 0}')
+def about_page(lang):
+    A=ABOUT[lang];e=html.escape
+    t=open(f'tpl_{lang}.html',encoding='utf-8').read()
+    head=t.split('</style>',1)[0]
+    head=head.replace('<title>MUSEUM PAPERBACKS</title><!--SEO-->',seo(A['title'],A['desc'],A['url'],lang))
+    other='en' if lang=='ja' else 'ja'
+    head+=('footer .op{margin-top:22px;line-height:2}footer .op a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}'+MENUCSS+ABOUTCSS+'</style>')
+    head+=(f'<link rel="canonical" href="{A["url"]}"><link rel="alternate" hreflang="{lang}" href="{A["url"]}"><link rel="alternate" hreflang="{other}" href="{A["other"]}"></head>')
+    nav=('<nav class="lang" aria-label="Language"><a href="./" lang="ja" hreflang="ja" aria-current="page">JA</a><span>|</span><a href="%s" lang="en" hreflang="en">EN</a></nav>'%A['otherhref']) if lang=='ja' else \
+        ('<nav class="lang" aria-label="Language"><a href="%s" lang="ja" hreflang="ja">JA</a><span>|</span><a href="./" lang="en" hreflang="en" aria-current="page">EN</a></nav>'%A['otherhref'])
+    body='<main class="ab"><header><a class="logo" href="%s">MUSEUM PAPERBACKS</a><h1 style="margin-top:34px">%s</h1><p class="tg">%s</p></header>'%(A['home'],e(A['h1']),e(A['tag']))
+    body+=''.join(f'<p class="in">{e(p)}</p>' if i==0 else f'<p>{e(p)}</p>' for i,p in enumerate(A['intro']))
+    for h,items in A['secs']:
+        body+=f'<section><h2>{e(h)}</h2>'
+        for it in items:
+            body+=('<ul>'+''.join(f'<li>{e(x)}</li>' for x in it)+'</ul>') if isinstance(it,list) else f'<p>{e(it)}</p>'
+        body+='</section>'
+    body+=f'<p class="cl">{e(A["close"])}</p><p class="bk2"><a href="{A["home"]}">{e(A["back"])}</a></p></main>'
+    foot=open(f'tpl_{lang}.html',encoding='utf-8').read().split('<footer>',1)[1].split('</footer>',1)[0]
+    out=head+'<body><div class="wrap">'+menu(lang,'./',True)+nav+body+'<footer>'+foot+'</footer></div>'+MENUJS+'</body></html>'
+    return inject(out)
+
 def page(lang):
     t=open(f'tpl_{lang}.html',encoding='utf-8').read()
     books='\n'.join(card(b,lang) for b in D['books'])
     any_=any(store_links(b,lang) for b in D['books'])
     t=t.replace('<!--BOOKS-->',books)
-    t=t.replace('</style>','footer .op{margin-top:22px;line-height:2}footer .op a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}</style>',1)
+    t=t.replace('</style>','footer .op{margin-top:22px;line-height:2}footer .op a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}'+MENUCSS+'</style>',1)
+    t=t.replace('<div class="wrap"><nav class="lang"','<div class="wrap">'+menu(lang,'about/')+'<nav class="lang"',1)
+    t=t.replace('</div></body>',MENUJS+'</div></body>',1) if False else t.replace('</body>',MENUJS+'</body>',1)
     tt,dd,uu=TOP[lang]
     t=t.replace('<title>MUSEUM PAPERBACKS</title><!--SEO-->',seo(tt,dd,uu,lang,ld=(lang=='ja')),1)
     if any_:
@@ -172,4 +245,7 @@ for b in D['books']:
     open(f"{b['slug']}/index.html",'w',encoding='utf-8').write(book_page(b))
 open('index.html','w',encoding='utf-8').write(page('ja'))
 open('en/index.html','w',encoding='utf-8').write(page('en'))
+os.makedirs('about',exist_ok=True);os.makedirs('en/about',exist_ok=True)
+open('about/index.html','w',encoding='utf-8').write(about_page('ja'))
+open('en/about/index.html','w',encoding='utf-8').write(about_page('en'))
 print('book pages',len(D['books']));print('built', 'preview' if PREVIEW else 'live')
