@@ -107,13 +107,19 @@ ABOUT={
 }
 ABOUTCSS=('.ab{max-width:34em;margin:0 auto;padding:0 0 8px}.ab .logo{display:inline-block;color:var(--fg);text-decoration:none;padding:8px}'
  '.ab h1{font:400 clamp(20px,5.6vw,28px)/1.5 "Noto Serif JP",serif;letter-spacing:.18em;text-indent:.18em;text-align:center}'
- '.ab .tg{font-size:clamp(15px,4vw,17px);line-height:2;letter-spacing:.14em;text-align:center;margin-top:22px}'
+ '.ab h1 span{display:inline-block}@media(min-width:720px){.ab h1{margin-left:-8em;margin-right:-8em}}.ab .tg{font-size:clamp(15px,4vw,17px);line-height:2;letter-spacing:.14em;text-align:center;margin-top:22px}'
  '.ab h2{font:500 12px/1.4 Montserrat,"Noto Serif JP",sans-serif;letter-spacing:.24em;color:var(--mute);padding-bottom:14px;border-bottom:1px solid var(--line);margin:56px 0 22px}'
  '.ab p{font-size:14px;line-height:2.15;letter-spacing:.05em}.ab p+p{margin-top:1.1em}.ab .in{margin-top:34px}'
  '.ab ul{display:block;list-style:disc;padding:0 0 0 1.3em;margin:0 0 1.1em}.ab ul li{font-size:14px;line-height:1.9;letter-spacing:.03em;margin:7px 0}'
  '.ab .cl{font-size:clamp(18px,4.8vw,24px);line-height:1.9;letter-spacing:.16em;text-align:center;margin:84px 0 0}'
  '.ab .bk2{text-align:center;margin-top:48px}.ab .bk2 a{display:inline-flex;align-items:center;min-height:48px;font:500 11px/1 Montserrat,"Noto Serif JP",sans-serif;letter-spacing:.2em;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--fg)}'
- '.ab header{padding:48px 0 0}')
+ '.ab header{padding:48px 0 0}.ab h1 span{display:inline-block}@media(min-width:1000px){.ab h1{white-space:nowrap;margin-left:-160px;margin-right:-160px}}')
+def h1html(t):
+    import re
+    m=re.match(r'^(MUSEUM PAPERBACKS)(\s.+)$',t) or re.match(r'^(About)(\s.+)$',t)
+    if not m: return html.escape(t)
+    if t.startswith('About'): return '<span>About</span> <span>MUSEUM PAPERBACKS</span>'
+    return '<span>MUSEUM PAPERBACKS</span> <span>%s</span>'%html.escape(m.group(2).strip())
 def about_page(lang):
     A=ABOUT[lang];e=html.escape
     t=open(f'tpl_{lang}.html',encoding='utf-8').read()
@@ -124,7 +130,7 @@ def about_page(lang):
     head+=(f'<link rel="canonical" href="{A["url"]}"><link rel="alternate" hreflang="{lang}" href="{A["url"]}"><link rel="alternate" hreflang="{other}" href="{A["other"]}"></head>')
     nav=('<nav class="lang" aria-label="Language"><a href="./" lang="ja" hreflang="ja" aria-current="page">JA</a><span>|</span><a href="%s" lang="en" hreflang="en">EN</a></nav>'%A['otherhref']) if lang=='ja' else \
         ('<nav class="lang" aria-label="Language"><a href="%s" lang="ja" hreflang="ja">JA</a><span>|</span><a href="./" lang="en" hreflang="en" aria-current="page">EN</a></nav>'%A['otherhref'])
-    body='<main class="ab"><header><a class="logo" href="%s">MUSEUM PAPERBACKS</a><h1 style="margin-top:34px">%s</h1><p class="tg">%s</p></header>'%(A['home'],e(A['h1']),e(A['tag']))
+    body='<main class="ab"><header><a class="logo" href="%s">MUSEUM PAPERBACKS</a><h1 style="margin-top:34px">%s</h1><p class="tg">%s</p></header>'%(A['home'],''.join(f'<span>{e(x)}</span>' for x in A['h1'].split(' について')) if False else (f'<span>MUSEUM PAPERBACKS</span> <span>について</span>' if lang=='ja' else e(A['h1'])),e(A['tag']))
     body+=''.join(f'<p class="in">{e(p)}</p>' if i==0 else f'<p>{e(p)}</p>' for i,p in enumerate(A['intro']))
     for h,items in A['secs']:
         body+=f'<section><h2>{e(h)}</h2>'
