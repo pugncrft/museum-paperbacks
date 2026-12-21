@@ -74,10 +74,14 @@ MENUCSS=('.menu{position:absolute;top:10px;left:8px;z-index:20}.menu summary{lis
  '.menu .mp a{display:block;padding:15px 0;font:500 11px/1 Montserrat,"Noto Serif JP",sans-serif;letter-spacing:.22em;color:var(--fg);text-decoration:none}'
  '.menu .mp a:hover,.menu .mp a:focus-visible{text-decoration:underline;text-underline-offset:4px}.menu .mp a[aria-current]{border-bottom:1px solid var(--fg)}')
 MENUJS="<script>(function(){var m=document.querySelector('details.menu');if(!m)return;document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();</script>"
-def menu(lang,href,cur=False):
+def menu(lang,cur):
     lab='メニュー' if lang=='ja' else 'Menu'
-    c=' aria-current="page"' if cur else ''
-    return f'<details class="menu"><summary aria-label="{lab}"><i></i><i></i><i></i></summary><nav class="mp" aria-label="{lab}"><a href="{href}"{c}>About</a></nav></details>'
+    home,ab=('./','about/') if cur=='home' else ('../','./')
+    if cur=='home': home,ab='./','about/'
+    hl='トップ' if lang=='ja' else 'Home'
+    ca=' aria-current="page"'
+    return (f'<details class="menu"><summary aria-label="{lab}"><i></i><i></i><i></i></summary><nav class="mp" aria-label="{lab}">'
+            f'<a href="{home}"{ca if cur=="home" else ""}>{hl}</a><a href="{ab}"{ca if cur=="about" else ""}>About</a></nav></details>')
 
 ABOUT={
 'ja':dict(
@@ -139,7 +143,7 @@ def about_page(lang):
         body+='</section>'
     body+=f'<p class="cl">{e(A["close"])}</p><p class="bk2"><a href="{A["home"]}">{e(A["back"])}</a></p></main>'
     foot=open(f'tpl_{lang}.html',encoding='utf-8').read().split('<footer>',1)[1].split('</footer>',1)[0]
-    out=head+'<body><div class="wrap">'+menu(lang,'./',True)+nav+body+'<footer>'+foot+'</footer></div>'+MENUJS+'</body></html>'
+    out=head+'<body><div class="wrap">'+menu(lang,'about')+nav+body+'<footer>'+foot+'</footer></div>'+MENUJS+'</body></html>'
     return inject(out)
 
 def page(lang):
@@ -148,7 +152,7 @@ def page(lang):
     any_=any(store_links(b,lang) for b in D['books'])
     t=t.replace('<!--BOOKS-->',books)
     t=t.replace('</style>','footer .op{margin-top:22px;line-height:2}footer .op a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}'+MENUCSS+'</style>',1)
-    t=t.replace('<div class="wrap"><nav class="lang"','<div class="wrap">'+menu(lang,'about/')+'<nav class="lang"',1)
+    t=t.replace('<div class="wrap"><nav class="lang"','<div class="wrap">'+menu(lang,'home')+'<nav class="lang"',1)
     t=t.replace('</div></body>',MENUJS+'</div></body>',1) if False else t.replace('</body>',MENUJS+'</body>',1)
     tt,dd,uu=TOP[lang]
     t=t.replace('<title>MUSEUM PAPERBACKS</title><!--SEO-->',seo(tt,dd,uu,lang,ld=(lang=='ja')),1)
