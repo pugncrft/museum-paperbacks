@@ -151,9 +151,11 @@ def page(lang):
     books='\n'.join(card(b,lang) for b in D['books'])
     any_=any(store_links(b,lang) for b in D['books'])
     t=t.replace('<!--BOOKS-->',books)
-    t=t.replace('</style>','footer .op{margin-top:22px;line-height:2}footer .op a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}'+MENUCSS+'</style>',1)
+    t=t.replace('</style>','footer .op{margin-top:22px;line-height:2}footer .op a,footer .fl a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}footer .fl{margin-top:18px;letter-spacing:.12em}'+MENUCSS+'</style>',1)
     t=t.replace('<div class="wrap"><nav class="lang"','<div class="wrap">'+menu(lang,'home')+'<nav class="lang"',1)
-    t=t.replace('</div></body>',MENUJS+'</div></body>',1) if False else t.replace('</body>',MENUJS+'</body>',1)
+    t=t.replace('</body>',MENUJS+'</body>',1)
+    fl='MUSEUM PAPERBACKS について' if lang=='ja' else 'About'
+    t=t.replace('</footer>',f'<p class="fl"><a href="about/">{fl}</a></p></footer>',1)
     tt,dd,uu=TOP[lang]
     t=t.replace('<title>MUSEUM PAPERBACKS</title><!--SEO-->',seo(tt,dd,uu,lang,ld=(lang=='ja')),1)
     if any_:
